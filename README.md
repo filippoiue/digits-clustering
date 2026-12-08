@@ -2,8 +2,6 @@
 
 Progetto per il corso di **Principi e Modelli della Percezione** (Università degli Studi di Milano).
 
-Autore: *Nome Cognome*
-
 ## Domanda di ricerca
 
 Un algoritmo che non conosce le etichette riesce a raggruppare da solo le immagini di cifre scritte a mano? Quali cifre confonde, e cosa ci dice questo su come la mente categorizza per somiglianza e per prototipi?
