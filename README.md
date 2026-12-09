@@ -132,7 +132,7 @@ Poi esegui tutte le celle in ordine. Su Google Colab: apri il notebook da GitHub
 
 *Da riscrivere con parole proprie prima della consegna.*
 
-- **Dove ha aiutato:** idea e dataset, struttura del notebook, codice delle celle, bozze dei commenti, slide e relazione.
+- **Dove ha aiutato:** dataset, struttura del notebook, codice delle celle, bozze dei commenti, slide e relazione.
 - **Dove ha sbagliato:** ipotizzava 4 e 9 come cifre più confuse, ma sono 3, 9 e 5; la versione standard di Mean-Shift dava errore o era troppo lenta in 64 dimensioni e ha richiesto 300 punti di partenza casuali.
 - **Ipotesi verificata:** la normalizzazione peggiora il clustering (ARI 0,462 contro 0,671).
-- **Cosa ho fatto io:** eseguito il codice, letto output, tabelle e centroidi, controllato che le conclusioni coincidessero con i grafici.
+- **Cosa ho fatto io:** idea, eseguito il codice, letto output, tabelle e centroidi, controllato che le conclusioni coincidessero con i grafici.
