@@ -116,8 +116,8 @@ L'inchiostro totale da solo non distingue le cifre (box molto sovrapposti); i pi
 ## Come riprodurre
 
 ```bash
-git clone https://github.com/IL_TUO_USERNAME/NOME_REPO.git
-cd NOME_REPO
+git clone https://github.com/filippoiue/digits-clustering.git
+cd digits-clustering
 pip install -r requirements.txt
 jupyter lab notebook_cifre.ipynb
 ```
