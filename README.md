@@ -119,6 +119,7 @@ L'inchiostro totale da solo non distingue le cifre (box molto sovrapposti); i pi
 git clone https://github.com/filippoiue/digits-clustering.git
 cd digits-clustering
 pip install -r requirements.txt
+pip install jupyterlab
 jupyter lab notebook_cifre.ipynb
 ```
 
