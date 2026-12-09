@@ -78,17 +78,17 @@ L'inchiostro totale da solo non distingue le cifre (box molto sovrapposti); i pi
   <img src="figures/06_centroidi_kmeans.png" width="85%" alt="Centroidi K-Means">
 </p>
 <p align="center">
-  <img src="figures/07_matrice_kmeans.png" width="45%" alt="Matrice K-Means">
-  <img src="figures/08_matrice_meanshift.png" width="45%" alt="Matrice Mean-Shift">
+  <img src="figures/07_confusione_kmeans.png" width="45%" alt="Matrice K-Means">
+  <img src="figures/08_confusione_meanshift.png" width="45%" alt="Matrice Mean-Shift">
 </p>
 <p align="center">
   <img src="figures/09_centroidi_meanshift.png" width="85%" alt="Centroidi Mean-Shift">
 </p>
 <p align="center">
-  <img src="figures/10_pca.png" width="85%" alt="Proiezione PCA">
+  <img src="figures/10_pca_cifre_e_cluster.png" width="85%" alt="Proiezione PCA">
 </p>
 <p align="center">
-  <img src="figures/11_importanza_pixel.png" width="85%" alt="Importanza dei pixel">
+  <img src="figures/11_pixel_importanti.png" width="85%" alt="Importanza dei pixel">
 </p>
 
 ## Limiti
