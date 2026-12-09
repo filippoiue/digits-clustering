@@ -109,7 +109,6 @@ L'inchiostro totale da solo non distingue le cifre (box molto sovrapposti); i pi
 ├── figures/              # grafici generati dal notebook
 ├── notebook_cifre.ipynb  # codice Python e analisi
 ├── presentazione.pptx    # slide dell'esposizione
-├── relazione.pdf         # relazione dettagliata, spiegata da zero
 ├── requirements.txt
 └── README.md
 ```
