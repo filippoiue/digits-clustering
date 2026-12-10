@@ -123,8 +123,6 @@ Poi esegui tutte le celle in ordine. Su Google Colab: apri il notebook da GitHub
 
 ## Uso dell'AI generativa
 
-*Da riscrivere con parole proprie prima della consegna.*
-
 - **Dove ha aiutato:** dataset, struttura del notebook, codice delle celle, slide.
 - **Dove ha sbagliato:** ipotizzava 4 e 9 come cifre più confuse, ma sono 3, 9 e 5; alcuni passaggi di codice e di uso di Colab/GitHub hanno richiesto correzioni.
 - **Ipotesi verificata:** la normalizzazione peggiora il clustering (ARI 0,462 contro 0,671).
