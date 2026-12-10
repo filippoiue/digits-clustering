@@ -1,8 +1,6 @@
 # Cifre scritte a mano: prototipi e categorie
 
-Progetto per il corso di **Principi e Modelli della Percezione** (Università degli Studi di Milano).
-
-Autore: *Nome Cognome* · Matricola: *000000*
+Progetto per il corso di **Principi e Modelli della Percezione**
 
 > **Un algoritmo che non conosce le etichette riesce a raggruppare da solo le cifre scritte a mano? Quali cifre confonde, e cosa ci dice sul modo in cui la mente categorizza per somiglianza e per prototipi?**
 
