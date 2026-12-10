@@ -1,12 +1,14 @@
 # Cifre scritte a mano: prototipi e categorie
 
-Progetto individuale per il corso di **Principi e Modelli della Percezione** (Università degli Studi di Milano).
+Progetto per il corso di **Principi e Modelli della Percezione** (Università degli Studi di Milano).
+
+Autore: *Nome Cognome* · Matricola: *000000*
 
 > **Un algoritmo che non conosce le etichette riesce a raggruppare da solo le cifre scritte a mano? Quali cifre confonde, e cosa ci dice sul modo in cui la mente categorizza per somiglianza e per prototipi?**
 
-| 5620 | 64 | 0,671 | 17 |
+| 5620 | 64 | 0,671 | 28,0% |
 |:---:|:---:|:---:|:---:|
-| immagini 8×8 | pixel per immagine | ARI di K-Means (k=10) | cluster trovati da Mean-Shift (ARI 0,699) |
+| immagini 8×8 | pixel per immagine | ARI di K-Means (k=10) | varianza spiegata da 2 componenti PCA |
 
 ---
 
@@ -19,9 +21,8 @@ La psicologia della percezione (Rosch) sostiene che riconosciamo le categorie co
 1. Si esplorano i dati e si visualizzano le variabili rispetto al target.
 2. Si verifica se serve normalizzare.
 3. K-Means (k=10) senza usare le etichette.
-4. Mean-Shift, che sceglie da solo il numero di gruppi.
-5. PCA per vedere i dati su un piano.
-6. Importanza dei pixel con F di ANOVA e pesi PCA.
+4. PCA per vedere i dati su un piano.
+5. Importanza dei pixel con F di ANOVA e pesi PCA.
 
 Le etichette (cifre vere) servono **solo per valutare** i risultati, mai per l'apprendimento.
 
@@ -61,16 +62,15 @@ L'inchiostro totale da solo non distingue le cifre (box molto sovrapposti); i pi
 
 ## Risultati
 
-| | K-Means (K = 10) | Mean-Shift (quantile 0,01) |
-|---|---|---|
-| Cluster | 10 | 17 |
-| ARI | 0,671 | 0,699 |
-| Silhouette | 0,188 | non calcolata |
+| | K-Means (K = 10) |
+|---|---|
+| ARI | 0,671 |
+| Silhouette | 0,188 |
 
 - **Normalizzazione:** `StandardScaler` peggiora K-Means (ARI 0,462 contro 0,671). Probabile causa: amplifica i pixel di bordo, quasi sempre vuoti.
 - **Cifre riconosciute bene:** 0, 2, 4, 5, 6 con K-Means (purezza oltre il 90%).
-- **Cifre confuse:** il cluster C6 (1091 immagini) mescola 3, 9 e 5. Con Mean-Shift 3 e 9 restano mescolati (cluster C2).
-- **Prototipi multipli:** Mean-Shift divide l'1 in tre cluster (asta dritta, con tratto in alto, con base) e il 4 in una variante chiusa e una aperta.
+- **Cifre confuse:** il cluster C6 (1091 immagini) mescola 3, 9 e 5: la cifra 9 non ha un cluster proprio.
+- **Prototipi multipli:** l'1 è diviso in due cluster (C7 e C0), forse per due modi diversi di scriverlo.
 - **Pixel importanti:** zona centrale e medio-bassa; F di ANOVA e pesi di PC1 e PC2 indicano la stessa zona.
 - **PCA:** le prime due componenti spiegano il 28,0% della varianza.
 
@@ -78,11 +78,7 @@ L'inchiostro totale da solo non distingue le cifre (box molto sovrapposti); i pi
   <img src="figures/06_centroidi_kmeans.png" width="85%" alt="Centroidi K-Means">
 </p>
 <p align="center">
-  <img src="figures/07_confusione_kmeans.png" width="45%" alt="Matrice K-Means">
-  <img src="figures/08_confusione_meanshift.png" width="45%" alt="Matrice Mean-Shift">
-</p>
-<p align="center">
-  <img src="figures/09_centroidi_meanshift.png" width="85%" alt="Centroidi Mean-Shift">
+  <img src="figures/07_confusione_kmeans.png" width="55%" alt="Cluster K-Means contro cifre vere">
 </p>
 <p align="center">
   <img src="figures/10_pca_cifre_e_cluster.png" width="85%" alt="Proiezione PCA">
@@ -96,11 +92,10 @@ L'inchiostro totale da solo non distingue le cifre (box molto sovrapposti); i pi
 - Immagini a bassa risoluzione (8×8), scritte da 43 persone: i risultati non si estendono ad altri contesti.
 - Silhouette bassa (0,188): i cluster si sovrappongono.
 - K = 10 è scelto perché sappiamo che le cifre sono 10, informazione non sempre disponibile.
-- Il raggio di Mean-Shift è stato scelto guardando l'ARI, cioè usando le etichette: il confronto favorisce Mean-Shift. Usati solo 300 punti di partenza casuali.
 - La PCA a 2 dimensioni conserva solo il 28,0% dell'informazione.
-- Le varianti di una stessa cifra (le tre dell'1) non sono errori dell'algoritmo, ma ARI e purezza le contano come tali.
+- Le varianti di una stessa cifra (le due dell'1) non sono errori dell'algoritmo, ma ARI e purezza le contano come tali.
 - Non è stata testata la stabilità con altri `random_state`, né la normalizzazione con altri algoritmi.
-- K-Means e Mean-Shift aiutano a ragionare sulla categorizzazione per prototipi, non dimostrano che il cervello li usi; mancano dati su giudizi umani per confrontare gli errori.
+- K-Means aiuta a ragionare sulla categorizzazione per prototipi, non dimostra che il cervello lo usi; mancano dati su giudizi umani per confrontare gli errori.
 
 ## Struttura del repository
 
@@ -109,6 +104,7 @@ L'inchiostro totale da solo non distingue le cifre (box molto sovrapposti); i pi
 ├── figures/              # grafici generati dal notebook
 ├── notebook_cifre.ipynb  # codice Python e analisi
 ├── presentazione.pptx    # slide dell'esposizione
+├── relazione.pdf         # relazione dettagliata, spiegata da zero
 ├── requirements.txt
 └── README.md
 ```
@@ -118,12 +114,11 @@ L'inchiostro totale da solo non distingue le cifre (box molto sovrapposti); i pi
 ```bash
 git clone https://github.com/filippoiue/digits-clustering.git
 cd digits-clustering
-pip install -r requirements.txt
-pip install jupyterlab
+pip install -r requirements.txt jupyterlab
 jupyter lab notebook_cifre.ipynb
 ```
 
-Poi esegui tutte le celle in ordine. Su Google Colab: apri il notebook da GitHub e, nella prima cella, imposta username e nome del repository.
+Poi esegui tutte le celle in ordine. Su Google Colab: apri il notebook da GitHub ed esegui tutto (se non trova i file in `data/`, li legge direttamente dalla repo).
 
 ## Strumenti
 
@@ -133,7 +128,7 @@ Poi esegui tutte le celle in ordine. Su Google Colab: apri il notebook da GitHub
 
 *Da riscrivere con parole proprie prima della consegna.*
 
-- **Dove ha aiutato:** dataset, struttura del notebook, codice delle celle, slide.
-- **Dove ha sbagliato:** ipotizzava 4 e 9 come cifre più confuse, ma sono 3, 9 e 5; la versione standard di Mean-Shift dava errore o era troppo lenta in 64 dimensioni e ha richiesto 300 punti di partenza casuali.
+- **Dove ha aiutato:** idea e dataset, struttura del notebook, codice delle celle, bozze dei commenti, slide e relazione.
+- **Dove ha sbagliato:** ipotizzava 4 e 9 come cifre più confuse, ma sono 3, 9 e 5; alcuni passaggi di codice e di uso di Colab/GitHub hanno richiesto correzioni.
 - **Ipotesi verificata:** la normalizzazione peggiora il clustering (ARI 0,462 contro 0,671).
-- **Cosa ho fatto io:** idea, eseguito il codice, letto output, tabelle e centroidi, commenti, controllato che le conclusioni coincidessero con i grafici.
+- **Cosa ho fatto io:** eseguito il codice, letto output, tabelle e centroidi, controllato che le conclusioni coincidessero con i grafici.
