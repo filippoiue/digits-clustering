@@ -102,7 +102,6 @@ L'inchiostro totale da solo non distingue le cifre (box molto sovrapposti); i pi
 ├── figures/              # grafici generati dal notebook
 ├── notebook_cifre.ipynb  # codice Python e analisi
 ├── presentazione.pptx    # slide dell'esposizione
-├── relazione.pdf         # relazione dettagliata, spiegata da zero
 ├── requirements.txt
 └── README.md
 ```
@@ -126,7 +125,7 @@ Poi esegui tutte le celle in ordine. Su Google Colab: apri il notebook da GitHub
 
 *Da riscrivere con parole proprie prima della consegna.*
 
-- **Dove ha aiutato:** idea e dataset, struttura del notebook, codice delle celle, bozze dei commenti, slide e relazione.
+- **Dove ha aiutato:** dataset, struttura del notebook, codice delle celle, slide.
 - **Dove ha sbagliato:** ipotizzava 4 e 9 come cifre più confuse, ma sono 3, 9 e 5; alcuni passaggi di codice e di uso di Colab/GitHub hanno richiesto correzioni.
 - **Ipotesi verificata:** la normalizzazione peggiora il clustering (ARI 0,462 contro 0,671).
-- **Cosa ho fatto io:** eseguito il codice, letto output, tabelle e centroidi, controllato che le conclusioni coincidessero con i grafici.
+- **Cosa ho fatto io:** idea, eseguito il codice, letto output, tabelle e centroidi, controllato che le conclusioni coincidessero con i grafici.
