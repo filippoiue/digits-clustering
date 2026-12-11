@@ -9,7 +9,6 @@ Progetto per il corso di **Principi e Modelli della Percezione**
 | immagini 8×8 | pixel per immagine | ARI di K-Means (k=10) | varianza spiegata da 2 componenti PCA |
 
 ---
-
 ## Il legame con la percezione
 
 La psicologia della percezione (Rosch) sostiene che riconosciamo le categorie confrontando ciò che vediamo con un **prototipo**, cioè l'esemplare medio o tipico, e che i confini tra categorie sono **sfumati**. Qui il **centroide** di un cluster fa da prototipo, la **distanza** tra immagini misura la somiglianza (principi Gestalt di somiglianza e vicinanza), e la sovrapposizione tra cluster mostra i confini sfumati. È un'analogia, non una prova che il cervello funzioni così.
